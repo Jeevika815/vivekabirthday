@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Happy Birthday My Love ❤️</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:'Poppins',sans-serif;
+      overflow-x:hidden;
+      scroll-behavior:smooth;
+      background:#0a0a0a;
+      color:#fff;
+    }
+    section{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      text-align:center;
+      padding:20px;
+      font-size:1em;
+      position:relative;
+      opacity:0;
+      transform:perspective(1000px) rotateY(40deg) scale(0.7);
+      transition:transform 1.2s ease, opacity 1.2s ease;
+    }
+    section.active{
+      opacity:1;
+      transform:perspective(1000px) rotateY(0deg) scale(1);
+    }
+
+    section h1{
+      font-size:1.8em;
+      margin-bottom:12px;
+      color:#fff;
+      text-shadow:0 0 5px #ff00de,
+                   0 0 15px #ff00de,
+                   0 0 30px #ff00de;
+      animation:glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow{
+      from{text-shadow:0 0 5px #ff00de,0 0 15px #ff00de;}
+      to{text-shadow:0 0 10px #00f0ff,0 0 25px #00f0ff;}
+    }
+
+    section p{
+      font-size:1.2em;
+      max-width:500px;
+      line-height:1.5;
+      text-shadow:0 0 5px rgba(255,255,255,0.6);
+    }
+
+    section img{
+      width:300px;height:300px;
+      border-radius:18px;
+      border:2px solid white;
+      box-shadow:0 0 15px rgba(255,255,255,0.8);
+      margin:20px 0;
+      object-fit:cover;
+    }
+
+    /* Background */
+    #intro{background:url('7.avif') no-repeat center/cover;}
+    #s1{background:url('3.jpg') no-repeat center/cover;}
+    #s2{background:url('10.webp') no-repeat center/cover;}
+    #s4{background:url('b4.jpg') no-repeat center/cover;}
+    #s5{background:url('12.jpg') no-repeat center/cover;}
+
+    section::before{
+      content:"";position:absolute;top:0;left:0;width:100%;height:100%;
+      background:rgba(0,0,0,0.4);z-index:0;
+    }
+    section *{z-index:1;}
+    .start-btn{
+      padding:15px 30px;
+      font-size:1.2em;
+      border:none;
+      border-radius:30px;
+      background:linear-gradient(45deg,#ff00de,#00f0ff);
+      color:white;
+      cursor:pointer;
+      box-shadow:0 0 15px rgba(255,255,255,0.6);
+      transition:0.3s;
+      margin-top: 20px;
+  
+    }
+    .start-btn:hover{
+      transform:scale(1.1);
+      box-shadow:0 0 25px #ff00de;
+    }
+
+    /* Confetti */
+    .confetti{
+      position:fixed;width:10px;height:10px;top:-10px;opacity:0.9;
+      animation:fall 1.5s linear forwards;z-index:1000;
+    }
+    @keyframes fall{
+      to{transform:translateY(110vh) rotate(720deg);opacity:0;}
+    }
+
+    /* Hearts */
+    .heart{
+      position:fixed;width:20px;height:20px;
+      background:rgba(255,0,80,0.8);
+      transform:rotate(45deg);
+      animation:fly 8s linear infinite;
+      opacity:0.7;z-index:500;
+    }
+    .heart:before,.heart:after{
+      content:"";position:absolute;width:20px;height:20px;
+      background:rgba(255,0,80,0.8);border-radius:50%;
+    }
+    .heart:before{top:-10px;left:0;}
+    .heart:after{left:-10px;top:0;}
+    @keyframes fly{
+      0%{transform:translateY(100vh) rotate(45deg);opacity:0;}
+      50%{opacity:1;}
+      100%{transform:translateY(-10vh) rotate(45deg);opacity:0;}
+    }
+  </style>
+</head>
+<body>
+  <section id="intro" class="active">
+    <h1> Crack Open Bliss🎉</h1>
+    
+    <button class="start-btn" onclick="startShow()">Open</button>
+  </section>
+
+    <section id="s1" class="active">
+      
+    <h1>Happiest Birthday Thango&#129293;&#129535;</h1>
+    <img src="v3.jpg">
+    <p> On this special day of yours !<br>Wishing you endless happiness, love,today and always!<br>Let's make this birthday as special as you are💕</p>
+  </section>
+
+  <section id="s2">
+    <h1>You are My Care taker&#127758;</h1>
+    <img src="v5.jpg">
+    <p>The one who brings so much happiness<br>The one who never forgets to check on me&#129293;<br>Love you moreee Ma&#128142;</p>
+  </section>
+
+ 
+  <section id="s4">
+    <h1> Forever With You &#128272;&#9854;</h1>
+    <img src="v2.jpg">
+    <p>No matter what, I’ll always stand by your side 🌍</p>
+  </section>
+
+  <section id="s5">
+    <h1>! Once Again Happy Birthday Chlm&#128142;</h1>
+    <img src="v4.jpg">
+    <p>யாா் போனா என்ன நான் இருப்பேனடி🌍&#9854;<br>Forever My Comfortzone</p>
+    
+  </section>
+
+
+  
+  
+  <audio id="bgm" autoplay loop>
+    <source src="V3.mp3" type="audio/mpeg">
+  </audio>
+    <script>
+    let audio=document.getElementById("bgm");
+    let slides=document.querySelectorAll("section");
+    let index=0;
+    const normalDelay=8000; // 5s for normal slides
+    const lastDelay=13000;  // 10s for last slide
+
+    function startShow(){
+      slides[0].classList.remove("active");
+      slides[1].classList.add("active");
+      slides[1].scrollIntoView({behavior:"smooth"});
+      audio.play();
+      launchConfetti();
+      startSlides();
+    }
+
+    function startSlides(){
+      let delay = (index === slides.length-1) ? lastDelay : normalDelay;
+      setTimeout(()=>{
+        slides[index].classList.remove("active");
+        index=(index+1)%slides.length;
+        slides[index].classList.add("active");
+        slides[index].scrollIntoView({behavior:"smooth"});
+        if(audio.paused) audio.play();
+        launchConfetti();
+        startSlides(); // recursive call
+      }, delay);
+    }
+
+    // Confetti
+    function launchConfetti(){
+      for(let i=0;i<25;i++){
+        let conf=document.createElement("div");
+        conf.className="confetti";
+        conf.style.left=Math.random()*100+"vw";
+        conf.style.background="hsl("+Math.random()*360+",100%,50%)";
+        conf.style.animationDuration=(1+Math.random()*1.5)+"s";
+        document.body.appendChild(conf);
+        setTimeout(()=>conf.remove(),3000);
+      }
+    }
+
+    // Floating hearts
+    setInterval(()=>{
+      let heart=document.createElement("div");
+      heart.className="heart";
+      heart.style.left=Math.random()*100+"vw";
+      heart.style.animationDuration=(4+Math.random()*3)+"s";
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),7000);
+    },1500);
+  </script>
+
+</body>
+</html>
